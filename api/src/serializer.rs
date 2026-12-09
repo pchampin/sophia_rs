@@ -115,7 +115,8 @@ pub trait Stringifier {
 
     /// Borrows the internal serialized data as a `str`.
     fn as_str(&self) -> &str {
-        unsafe { std::str::from_utf8_unchecked(self.as_utf8()) }
+        std::str::from_utf8(self.as_utf8())
+            .expect("Stringifier implementation did not produce UTF-8")
     }
 
     /// Copy the internal serialized data to a `String`.

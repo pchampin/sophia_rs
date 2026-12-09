@@ -160,6 +160,12 @@ impl Stringifier for TriGSerializer<Vec<u8>> {
     fn as_utf8(&self) -> &[u8] {
         &self.write[..]
     }
+
+    fn as_str(&self) -> &str {
+        // SAFETY: this implementation is known to produce only UTF-8 data
+        // This is an optimization over the default impl, which checks for errors.
+        unsafe { std::str::from_utf8_unchecked(self.as_utf8()) }
+    }
 }
 
 #[cfg(test)]
